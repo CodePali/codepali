@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -17,18 +18,19 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E0DCE5] bg-[#FEFEFE]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-line bg-surface/95 backdrop-blur-md">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
 
-        {/* Logo */}
-        <Link href="/" className="relative z-50 flex items-center">
+        {/* Logo: the file has wide white margins, so scale it up and crop them */}
+        <Link href="/" className="relative z-50 block h-16 w-[90px] overflow-hidden">
           <Image
             src="/codepali.jpg"
             alt="CodePali Logo"
-            width={180}
-            height={55}
-            priority
-            className="h-auto w-[145px] object-contain sm:w-[165px]"
+            width={1408}
+            height={768}
+            sizes="190px"
+            preload
+            className="h-full w-full scale-[1.6] object-cover"
           />
         </Link>
 
@@ -38,27 +40,24 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="group relative py-2 text-sm font-medium text-[#3A3053] transition-colors duration-300 hover:text-[#7B3BCB]"
+              className="group relative py-2 text-sm font-medium text-ink transition-colors duration-300 hover:text-brand"
             >
               {link.name}
 
-              <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-[#7B3BCB] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-brand transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </div>
 
         {/* Desktop CTA */}
         <div className="hidden lg:block">
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#7B3BCB] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#3A3053] hover:shadow-lg hover:shadow-[#7B3BCB]/20"
-          >
-            Let's Talk
+          <ButtonLink href="/contact">
+            Let&apos;s Talk
             <ArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
             />
-          </Link>
+          </ButtonLink>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -67,7 +66,7 @@ export function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
-          className="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg border border-[#E0DCE5] text-[#3A3053] transition-colors hover:bg-[#E0DCE5] lg:hidden"
+          className="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:bg-line lg:hidden"
         >
           {isOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
@@ -75,7 +74,7 @@ export function Navbar() {
 
       {/* Mobile Navigation */}
       <div
-        className={`absolute left-0 top-full w-full border-b border-[#E0DCE5] bg-[#FEFEFE] shadow-xl transition-all duration-300 ease-in-out lg:hidden ${
+        className={`absolute left-0 top-full w-full border-b border-line bg-surface shadow-xl transition-all duration-300 ease-in-out lg:hidden ${
           isOpen
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-3 opacity-0"
@@ -88,20 +87,20 @@ export function Navbar() {
               href={link.href}
               onClick={() => setIsOpen(false)}
               style={{ transitionDelay: isOpen ? `${index * 50}ms` : "0ms" }}
-              className="border-b border-[#E0DCE5] py-4 text-base font-medium text-[#3A3053] transition-colors hover:pl-2 hover:text-[#7B3BCB]"
+              className="border-b border-line py-4 text-base font-medium text-ink transition-colors hover:pl-2 hover:text-brand"
             >
               {link.name}
             </Link>
           ))}
 
-          <Link
+          <ButtonLink
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#7B3BCB] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#3A3053]"
+            className="mt-5"
           >
-            Let's Talk
+            Let&apos;s Talk
             <ArrowUpRight size={18} />
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </header>

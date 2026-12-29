@@ -1,8 +1,5 @@
+import { Hero } from "@/components/sections/hero";
 
-const page = () => {
-  return (
-    <div>page</div>
-  )
+export default function HomePage() {
+  return <Hero />;
 }
-
-export default page
