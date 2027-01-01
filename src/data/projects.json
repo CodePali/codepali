@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "example-website",
+    "title": "Example website",
+    "category": "Website",
+    "summary": "Replace this with one or two sentences: who the project was for and what it helps them do.",
+    "technologies": ["Next.js", "Tailwind CSS"],
+    "image": "/codepali.jpg",
+    "url": "https://example.com",
+    "featured": true,
+    "published": false
+  },
+  {
+    "slug": "example-web-app",
+    "title": "Example web app",
+    "category": "Web app",
+    "summary": "This example has no image or url. Both are optional, so you can leave them out.",
+    "technologies": ["React", "Node.js", "PostgreSQL"],
+    "featured": true,
+    "published": false
+  },
+  {
+    "slug": "example-internal-tool",
+    "title": "Example internal tool",
+    "category": "Custom software",
+    "summary": "This example is not featured, so it shows on the portfolio page but not on the home page.",
+    "technologies": ["TypeScript"],
+    "featured": false,
+    "published": false
+  }
+]
