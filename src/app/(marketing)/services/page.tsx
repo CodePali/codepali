@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button";
+import { Cta } from "@/components/sections/cta";
 import { Container } from "@/components/ui/container";
 import { services } from "@/data/services";
 
@@ -56,18 +56,8 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      <div className="mt-14 flex flex-col items-start gap-6 rounded-3xl bg-line/60 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Have a project in mind?
-          </h2>
-          <p className="mt-2 leading-relaxed text-ink/80">
-            A few lines about what you need is enough to start.
-          </p>
-        </div>
-        <ButtonLink href="/contact" className="shrink-0">
-          Start a project
-        </ButtonLink>
+      <div className="mt-14">
+        <Cta />
       </div>
     </Container>
   );
