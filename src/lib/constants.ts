@@ -4,3 +4,6 @@ export const contact = {
   phoneHref: "tel:+9779749801250",
   whatsappHref: "https://wa.me/9779749801250",
 };
+
+/** The bare domain redirects to www, so www is the address to publish. */
+export const siteUrl = "https://www.codepali.com";
