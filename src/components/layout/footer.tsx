@@ -30,6 +30,9 @@ const columns = [
   },
 ];
 
+const linkClass =
+  "underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 export function Footer() {
   return (
     <footer className="bg-ink text-white">
@@ -53,7 +56,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-block py-1.5 text-line underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className={`inline-block py-1.5 text-line ${linkClass}`}
                     >
                       {link.label}
                     </Link>
@@ -66,9 +69,12 @@ export function Footer() {
       </Container>
 
       <Container className="pb-8">
-        <p className="border-t border-white/20 pt-6 text-sm text-line">
-          © CodePali. All rights reserved.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 pt-6 text-sm text-line">
+          <p>© CodePali. All rights reserved.</p>
+          <Link href="/privacy-policy" className={`inline-block py-1.5 ${linkClass}`}>
+            Privacy policy
+          </Link>
+        </div>
       </Container>
     </footer>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -152,6 +153,18 @@ export function ContactForm() {
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </Button>
+
+      <p className="text-sm text-ink/80">
+        We use your details only to reply to you and discuss your project. See
+        our{" "}
+        <Link
+          href="/privacy-policy"
+          className="underline underline-offset-4 hover:text-brand"
+        >
+          privacy policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
